@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent } from '../components/ui/Card';
+import { parseJsonResponse } from '../api/client';
 import { generatePdfResume, generateDocxResume, generatePdfCoverLetter } from '../utils/documentGenerator';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -57,21 +58,19 @@ export default function CareerAssistant() {
         method: 'POST',
         body: formData
       });
-      const uploadData = await uploadRes.json();
+      const uploadData = await parseJsonResponse(uploadRes);
       
-      if (uploadData.success) {
-        // We already extract in /api/upload using extractResumeDetails if type='resume'
-        // Let's use the new career/extract explicitly to ensure 11 fields.
+      if (uploadData.success !== false) {
         const extractRes = await fetch('/api/career/extract', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ resumeText: uploadData.text })
         });
-        const extracted = await extractRes.json();
+        const extracted = await parseJsonResponse(extractRes);
         setParsedResume(extracted);
         setTimeout(() => setStep(3), 1000);
       } else {
-        alert(uploadData.message);
+        alert(uploadData.message || 'Upload failed');
         setStep(1);
       }
     } catch (err) {
@@ -94,7 +93,7 @@ export default function CareerAssistant() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ parsedResume, targetRole: role })
       });
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       setAtsData(data);
       setStep(5);
     } catch (err) {
@@ -118,7 +117,7 @@ export default function CareerAssistant() {
           userId: user?.uid
         })
       });
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       setCoverLetter(data.coverLetterText);
       alert('Cover Letter Generated! You can now download it.');
     } catch (err) {
@@ -134,7 +133,7 @@ export default function CareerAssistant() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ parsedResume, targetRole, optDetails })
       });
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       setOptimizedData(data.optimizedResume || data);
     } catch (err) {
       console.error(err);

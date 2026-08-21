@@ -12,8 +12,12 @@ async function startServer() {
 
   // API routes FIRST
   app.use("/api", apiRoutes);
-  app.use("/api", (req, res, next) => { res.status(404).json({ error: "API route not found" }); });
-  app.use("/api", (err, req, res, next) => { console.error("API Error:", err); res.status(err.status || 500).json({ error: err.message || "Internal Server Error" }); });
+  app.use("/api", (req, res, next) => { res.status(404).json({ success: false, error: "API route not found" }); });
+  app.use("/api", (err: any, req: any, res: any, next: any) => {
+    console.error("API Error:", err);
+    const msg = typeof err === 'string' ? err : err?.message || String(err || "Internal Server Error");
+    res.status(err?.status || 500).json({ success: false, error: msg });
+  });
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {

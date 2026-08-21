@@ -10,6 +10,7 @@ import { Button } from '../components/ui/Button';
 import { Card, CardContent } from '../components/ui/Card';
 
 import { useAuth } from '../contexts/AuthContext';
+import { parseJsonResponse } from '../api/client';
 
 const ROLES = [
 
@@ -108,11 +109,7 @@ export default function Setup() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, userId: user?.uid, email: user?.email })
       });
-      if (!response.ok) {
-        const err = await response.json();
-        throw new Error(err.error || 'Failed to generate interview');
-      }
-      return response.json();
+      return parseJsonResponse(response);
     },
     onSuccess: (data, variables) => {
       if (variables.mode === 'face_to_face') {
@@ -143,20 +140,7 @@ export default function Setup() {
         method: 'POST',
         body: formData
       });
-      
-      if (!response.ok) {
-        let errObj: any = { raw: `HTTP ${response.status}: ${response.statusText}` };
-        try {
-          const parsed = await response.json();
-          errObj = {
-             step: parsed.step || 'Unknown Backend Step',
-             reason: parsed.error || 'Server crashed silently',
-             fix: parsed.step === 'Groq API Error' ? 'Check your GROQ_API_KEY in Vercel settings.' : 'Check the resume file format.'
-          };
-        } catch (e) {}
-        throw errObj;
-      }
-      const data = await response.json();
+      const data = await parseJsonResponse(response);
       const extractedName = data.candidateName || data.candidate_name || data.name || data.CandidateName;
       const { text, role, yearsExperience, programmingLanguage, skills } = data;
       const atsScoreVal = data.atsScore !== undefined ? data.atsScore : data.ats_score;
@@ -315,7 +299,7 @@ export default function Setup() {
                   <input
                     {...field}
                     type="text"
-                    placeholder="Enter your name (e.g. Shalya)"
+                    placeholder="Enter your full name (e.g. Alex Morgan)"
                     className="w-full h-12 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all font-semibold"
                   />
                 )}

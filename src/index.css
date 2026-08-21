@@ -207,3 +207,29 @@
   animation: count-up 0.8s ease-out forwards;
 }
 
+/* Premium Spandan AI UI Buttons & Components */
+.spandan-btn-primary {
+  @apply relative inline-flex items-center justify-center font-semibold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 hover:from-indigo-500 hover:via-purple-500 hover:to-cyan-400 rounded-xl px-5 py-2.5 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 border border-white/20 overflow-hidden cursor-pointer;
+}
+
+.spandan-btn-primary::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full transition-transform duration-700 ease-in-out;
+}
+
+.spandan-btn-primary:hover::before {
+  @apply translate-x-full;
+}
+
+.spandan-btn-secondary {
+  @apply relative inline-flex items-center justify-center font-semibold text-slate-700 dark:text-slate-200 bg-slate-200/70 dark:bg-slate-800/70 hover:bg-slate-300/80 dark:hover:bg-slate-700/80 border border-slate-300/60 dark:border-slate-700/60 hover:border-indigo-500/40 rounded-xl px-5 py-2.5 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer;
+}
+
+.spandan-btn-glow {
+  @apply relative inline-flex items-center justify-center font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 hover:border-indigo-500/80 rounded-xl px-5 py-2.5 shadow-sm shadow-indigo-500/10 hover:shadow-md hover:shadow-indigo-500/20 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer;
+}
+
+.spandan-glass-card {
+  @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xl rounded-2xl transition-all duration-300;
+}
+

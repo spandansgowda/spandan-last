@@ -134,7 +134,7 @@ export default function Login() {
             {isLogin ? 'Welcome back' : 'Create your account'}
           </h2>
           <p className="mt-2 text-center text-sm text-slate-400">
-            {isLogin ? 'Sign in to ROOMAN AI to continue' : 'Get started with automated AI interviews'}
+            {isLogin ? 'Sign in to Spandan AI to continue' : 'Get started with automated AI interviews'}
           </p>
         </div>
 

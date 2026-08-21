@@ -10,6 +10,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import html2pdf from 'html2pdf.js';
 
+import { parseJsonResponse } from '../api/client';
+
 export default function Dashboard() {
   const { id } = useParams();
   const [data, setData] = useState<{
@@ -27,8 +29,7 @@ export default function Dashboard() {
     const fetchReport = async () => {
       try {
         const response = await fetch(`/api/interviews/${id}`);
-        if (!response.ok) throw new Error('Failed to fetch data');
-        const json = await response.json();
+        const json = await parseJsonResponse(response);
         setData(json);
       } catch (err) {
         console.error(err);

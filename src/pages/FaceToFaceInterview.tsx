@@ -10,6 +10,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent } from '../components/ui/Card';
+import { parseJsonResponse } from '../api/client';
 
 const COMPANY_THEMES: Record<string, { bg: string, accent: string, border: string, text: string, gradient: string }> = {
   Google: { bg: 'bg-slate-950/80', accent: 'from-blue-600 to-indigo-600', border: 'border-blue-500/20', text: 'text-blue-400', gradient: 'from-blue-500/10 via-transparent to-transparent' },
@@ -662,17 +663,7 @@ export default function FaceToFaceInterview() {
     const fetchInterview = async () => {
       try {
         const response = await fetch(`/api/interviews/${id}`);
-        if (!response.ok) {
-          let backendError = 'Failed to fetch interview session';
-          try {
-            const errJson = await response.json();
-            backendError += `: ${errJson.error || errJson.message || JSON.stringify(errJson)}`;
-          } catch (e) {
-            backendError += ` (HTTP ${response.status}: ${response.statusText})`;
-          }
-          throw new Error(backendError);
-        }
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         setInterview(data.interview);
         
         const mappedAnswers: Record<string, string> = {};
@@ -944,8 +935,7 @@ export default function FaceToFaceInterview() {
         })
       });
 
-      if (!response.ok) throw new Error('API submission failed.');
-      const data = await response.json();
+      const data = await parseJsonResponse(response);
 
       if (data.is_meta_command) {
         setAnswer('');

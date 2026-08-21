@@ -11,7 +11,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
   useEffect(() => {
     try {
       if (!sessionStorage.getItem('hasSpokenWelcome')) {
-        const msg = new SpeechSynthesisUtterance("Welcome to Rooman Technologies");
+        const msg = new SpeechSynthesisUtterance("Welcome to Spandan Technologies");
         msg.rate = 0.9;
         window.speechSynthesis.speak(msg);
         sessionStorage.setItem('hasSpokenWelcome', 'true');
@@ -52,8 +52,8 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
             transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}
             className="relative z-10 flex flex-col items-center justify-center space-y-4"
           >
-            <h1 className="text-6xl md:text-8xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400 drop-shadow-2xl">
-              ROOMAN<span className="text-indigo-500">.</span>AI
+            <h1 className="text-6xl md:text-8xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-br from-white via-indigo-200 to-cyan-400 drop-shadow-2xl">
+              SPANDAN<span className="text-indigo-500">.</span>AI
             </h1>
             <motion.p
               initial={{ opacity: 0, y: 10 }}

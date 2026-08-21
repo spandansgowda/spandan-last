@@ -1,10 +1,10 @@
-# 🚀 ROOMAN AI Interview Platform
+# 🚀 SPANDAN AI Interview Platform
 
 > **⚠️ Important Notice**
 >
 > **Please allow up to 2 minutes for the AI Career Assistant to initialize on your first visit.**
 >
-> During the initial startup, ROOMAN loads and prepares multiple AI services to provide a premium experience, including:
+> During the initial startup, SPANDAN loads and prepares multiple AI services to provide a premium experience, including:
 >
 > - 🤖 AI Career Assistant
 > - 🎥 Face-to-Face AI Interview
@@ -23,27 +23,27 @@
 
 ---
 # RUN THE AGENT 
-# 🌐 Live Demo just open the link 
+# 🌐 Live Demo
 
 **Railway Deployment**
 
-https://rooman-tech-staging.up.railway.app/
+https://spandan-tech-staging.up.railway.app/
 
 ---
 
 # 💻 GitHub Repository
 
-https://github.com/shalyagaonkar520-web/ROOMAN-TECH
+https://github.com/spandan-tech/SPANDAN-AI
 
 ---
 
 # 🌟 Overview
 
-ROOMAN AI Interview Platform is an AI-powered career assistant that helps job seekers prepare for interviews, optimize resumes, improve ATS scores, and receive personalized career guidance.
+SPANDAN AI Interview Platform is an AI-powered career assistant that helps job seekers prepare for interviews, optimize resumes, improve ATS scores, and receive personalized career guidance.
 
-Instead of offering only mock interviews, ROOMAN provides an end-to-end career preparation experience by combining AI resume analysis, ATS optimization, interview simulation, analytics, and personalized feedback into one platform.
+Instead of offering only mock interviews, SPANDAN provides an end-to-end career preparation experience by combining AI resume analysis, ATS optimization, interview simulation, analytics, and personalized feedback into one platform.
 
-Whether you're a fresher, student, or experienced professional, ROOMAN helps you become interview-ready with actionable insights and AI-powered recommendations.
+Whether you're a fresher, student, or experienced professional, SPANDAN helps you become interview-ready with actionable insights and AI-powered recommendations.
 
 ---
 

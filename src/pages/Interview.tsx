@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent } from '../components/ui/Card';
+import { parseJsonResponse } from '../api/client';
 
 export default function Interview() {
   const { id } = useParams();
@@ -79,17 +80,7 @@ export default function Interview() {
     const fetchInterview = async () => {
       try {
         const response = await fetch(`/api/interviews/${id}`);
-        if (!response.ok) {
-          let backendError = 'Failed to fetch interview session';
-          try {
-            const errJson = await response.json();
-            backendError += `: ${errJson.error || errJson.message || JSON.stringify(errJson)}`;
-          } catch (e) {
-            backendError += ` (HTTP ${response.status}: ${response.statusText})`;
-          }
-          throw new Error(backendError);
-        }
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         setInterview(data.interview);
         setQuestions(data.questions);
         
@@ -158,8 +149,7 @@ export default function Interview() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ answer_text: answer, time_taken_seconds: 15 * 60 - timeRemaining }),
       });
-      if (!response.ok) throw new Error('Failed to submit answer');
-      const data = await response.json();
+      const data = await parseJsonResponse(response);
       
       setAnswersMap(prev => ({ ...prev, [currentQuestion.id]: answer }));
       setEvaluationsMap(prev => ({ ...prev, [currentQuestion.id]: data.evaluation }));

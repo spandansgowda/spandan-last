@@ -7,9 +7,9 @@ import { generatePDFReportBuffer, generateCertificateBuffer } from './pdfGenerat
 
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
-const FROM_EMAIL = 'Rooman AI <interviews@rooman.ai>';
+const FROM_EMAIL = 'Spandan AI <interviews@spandan.ai>';
 // Fallback email if domain is not configured yet in Resend
-const SENDER_EMAIL = RESEND_API_KEY.startsWith('re_') ? 'onboarding@resend.dev' : 'interviews@rooman.ai';
+const SENDER_EMAIL = RESEND_API_KEY.startsWith('re_') ? 'onboarding@resend.dev' : 'interviews@spandan.ai';
 
 /**
  * Robust wrapper to retry network requests.
@@ -69,7 +69,7 @@ export async function sendWelcomeEmail(email: string, candidateName: string): Pr
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Welcome to ROOMAN AI</title>
+        <title>Welcome to SPANDAN AI</title>
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #F8FAFC; color: #1E293B; margin: 0; padding: 20px; }
           .container { max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border-radius: 20px; overflow: hidden; border: 1px border #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
@@ -93,7 +93,7 @@ export async function sendWelcomeEmail(email: string, candidateName: string): Pr
       <body>
         <div class="container">
           <div class="header">
-            <h2 class="logo">ROOMAN <span>AI</span></h2>
+            <h2 class="logo">SPANDAN <span>AI</span></h2>
           </div>
           <div class="content">
             <h1>Welcome to the Platform, ${name}! 🎉</h1>
@@ -114,12 +114,12 @@ export async function sendWelcomeEmail(email: string, candidateName: string): Pr
             </div>
 
             <div class="btn-container">
-              <a href="https://rooman-eb7dd.firebaseapp.com/setup" class="btn">Start Your Mock Interview</a>
+              <a href="https://bnbnbn-859f2.firebaseapp.com/setup" class="btn">Start Your Mock Interview</a>
             </div>
           </div>
           <div class="footer">
-            <p>Need support? Contact us at <a href="mailto:support@rooman.ai">support@rooman.ai</a></p>
-            <p style="margin-top: 10px;">Rooman AI Interview Platform © 2026</p>
+            <p>Need support? Contact us at <a href="mailto:support@spandan.ai">support@spandan.ai</a></p>
+            <p style="margin-top: 10px;">Spandan AI Interview Platform © 2026</p>
           </div>
         </div>
       </body>
@@ -135,9 +135,9 @@ export async function sendWelcomeEmail(email: string, candidateName: string): Pr
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: `Rooman AI <${SENDER_EMAIL}>`,
+          from: `Spandan AI <${SENDER_EMAIL}>`,
           to: [email],
-          subject: '🎉 Welcome to ROOMAN AI Interview Platform',
+          subject: '🎉 Welcome to SPANDAN AI Interview Platform',
           html
         })
       });
@@ -230,7 +230,7 @@ export async function sendInterviewReportEmail(interviewId: string): Promise<boo
 
     // Generate PDF report
     console.log('[Email Service] Compiling PDF report...');
-    const reportWebUrl = `https://rooman-eb7dd.firebaseapp.com/report/${interviewId}`;
+    const reportWebUrl = `https://bnbnbn-859f2.firebaseapp.com/report/${interviewId}`;
     const pdfReportBuffer = await generatePDFReportBuffer(
       interview,
       report,
@@ -308,7 +308,7 @@ export async function sendInterviewReportEmail(interviewId: string): Promise<boo
         <body>
           <div class="container">
             <div class="header">
-              <h2 class="logo">ROOMAN <span>AI</span></h2>
+              <h2 class="logo">SPANDAN <span>AI</span></h2>
             </div>
             <div class="content">
               <h2 style="margin-top: 0; color:#0F172A;">Your AI Interview Report is Ready 📊</h2>
@@ -386,8 +386,8 @@ export async function sendInterviewReportEmail(interviewId: string): Promise<boo
               </div>
             </div>
             <div class="footer">
-              <p>Need support? Contact us at <a href="mailto:support@rooman.ai">support@rooman.ai</a></p>
-              <p style="margin-top: 10px;">Rooman AI Interview Platform © 2026</p>
+              <p>Need support? Contact us at <a href="mailto:support@spandan.ai">support@spandan.ai</a></p>
+              <p style="margin-top: 10px;">Spandan AI Interview Platform © 2026</p>
             </div>
           </div>
         </body>
@@ -397,14 +397,14 @@ export async function sendInterviewReportEmail(interviewId: string): Promise<boo
     // Construct Resend email attachments array
     const emailAttachments = [
       {
-        filename: `ROOMAN_Interview_Report_${interviewId.substring(0, 6)}.pdf`,
+        filename: `SPANDAN_Interview_Report_${interviewId.substring(0, 6)}.pdf`,
         content: pdfReportBuffer.toString('base64')
       }
     ];
 
     if (isCertified && certificateBuffer) {
       emailAttachments.push({
-        filename: `ROOMAN_Completion_Certificate_${interviewId.substring(0, 6)}.pdf`,
+        filename: `SPANDAN_Completion_Certificate_${interviewId.substring(0, 6)}.pdf`,
         content: certificateBuffer.toString('base64')
       });
     }
@@ -419,7 +419,7 @@ export async function sendInterviewReportEmail(interviewId: string): Promise<boo
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: `Rooman AI <${SENDER_EMAIL}>`,
+          from: `Spandan AI <${SENDER_EMAIL}>`,
           to: [email],
           subject: 'Your AI Interview Report is Ready 📊',
           html: htmlBody,
@@ -516,11 +516,11 @@ export async function sendWeeklyProgressEmail(email: string, userId: string, can
               <p>We noticed you haven't completed any mock interviews this week. To keep your technical skills sharp and improve your confidence under pressure, consistency is key.</p>
               <p>Even just <strong>1 interview a week</strong> makes a massive difference in your coding fluency, system design structure, and communication effectiveness.</p>
               <div style="text-align:center; margin:30px 0;">
-                <a href="https://rooman-eb7dd.firebaseapp.com/setup" style="background:#4F46E5; color:#fff; padding:12px 24px; border-radius:9999px; text-decoration:none; font-weight:bold; display:inline-block;">Start an AI Mock Interview</a>
+                <a href="https://bnbnbn-859f2.firebaseapp.com/setup" style="background:#4F46E5; color:#fff; padding:12px 24px; border-radius:9999px; text-decoration:none; font-weight:bold; display:inline-block;">Start an AI Mock Interview</a>
               </div>
               <p><em>"Action is the foundational key to all success." — Pablo Picasso</em></p>
               <hr style="border:none; border-top:1px solid #F1F5F9; margin:20px 0;">
-              <p style="font-size:11px; color:#94A3B8; text-align:center;">Rooman AI Interviewer © 2026</p>
+              <p style="font-size:11px; color:#94A3B8; text-align:center;">Spandan AI Interviewer © 2026</p>
             </div>
           </body>
         </html>
@@ -534,7 +534,7 @@ export async function sendWeeklyProgressEmail(email: string, userId: string, can
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            from: `Rooman AI <${SENDER_EMAIL}>`,
+            from: `Spandan AI <${SENDER_EMAIL}>`,
             to: [email],
             subject: 'Keep your momentum going! 🚀 Weekly Interview Challenge',
             html: htmlBody
@@ -664,12 +664,12 @@ export async function sendWeeklyProgressEmail(email: string, userId: string, can
         <body>
           <div class="container">
             <div class="header">
-              <h2 class="logo">ROOMAN <span>AI</span></h2>
+              <h2 class="logo">SPANDAN <span>AI</span></h2>
             </div>
             <div class="content">
               <h2 style="margin-top: 0; color:#0F172A;">Weekly Progress Report 📈</h2>
               <p>Hello <strong>${candidateName}</strong>,</p>
-              <p>Here is your weekly summary of mock interview assessments on ROOMAN AI. Let's look at how your technical capabilities have scaled over the last 7 days.</p>
+              <p>Here is your weekly summary of mock interview assessments on SPANDAN AI. Let's look at how your technical capabilities have scaled over the last 7 days.</p>
               
               <div class="weekly-card">
                 <h3 style="margin: 0; font-size: 14px; text-transform: uppercase; opacity: 0.9;">Average Interview Score</h3>
@@ -712,8 +712,8 @@ export async function sendWeeklyProgressEmail(email: string, userId: string, can
               </p>
             </div>
             <div class="footer">
-              <p>Need support? Contact us at <a href="mailto:support@rooman.ai">support@rooman.ai</a></p>
-              <p style="margin-top: 10px;">Rooman AI Interview Platform © 2026</p>
+              <p>Need support? Contact us at <a href="mailto:support@spandan.ai">support@spandan.ai</a></p>
+              <p style="margin-top: 10px;">Spandan AI Interview Platform © 2026</p>
             </div>
           </div>
         </body>
@@ -730,9 +730,9 @@ export async function sendWeeklyProgressEmail(email: string, userId: string, can
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: `Rooman AI <${SENDER_EMAIL}>`,
+          from: `Spandan AI <${SENDER_EMAIL}>`,
           to: [email],
-          subject: 'Weekly Progress Report 📈 - ROOMAN AI',
+          subject: 'Weekly Progress Report 📈 - SPANDAN AI',
           html: htmlBody
         })
       });

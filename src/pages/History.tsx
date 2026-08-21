@@ -5,6 +5,8 @@ import { Interview as InterviewType } from '../types';
 import { Loader2, Calendar, Briefcase, Trash2, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 
+import { parseJsonResponse } from '../api/client';
+
 export default function History() {
   const [interviews, setInterviews] = useState<InterviewType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -16,10 +18,8 @@ export default function History() {
   const fetchHistory = async () => {
     try {
       const response = await fetch('/api/interviews');
-      if (response.ok) {
-        const data = await response.json();
-        setInterviews(data);
-      }
+      const data = await parseJsonResponse(response);
+      setInterviews(data);
     } catch (err) {
       console.error(err);
     } finally {

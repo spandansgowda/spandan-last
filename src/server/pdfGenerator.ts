@@ -36,7 +36,7 @@ export async function generatePDFReportBuffer(
   answers: any[],
   radarChartBuffer?: Buffer,
   barChartBuffer?: Buffer,
-  reportUrl = 'https://rooman-eb7dd.firebaseapp.com/'
+  reportUrl = 'https://bnbnbn-859f2.firebaseapp.com/'
 ): Promise<Buffer> {
   const doc = new PDFDocument({ size: 'A4', margin: 40 });
   const bufferPromise = buildPdfBuffer(doc);
@@ -57,7 +57,7 @@ export async function generatePDFReportBuffer(
   doc.fillColor('#FFFFFF')
      .font('Helvetica-Bold')
      .fontSize(22)
-     .text('ROOMAN AI', 40, 35)
+     .text('SPANDAN AI', 40, 35)
      .fillColor(cyan)
      .text('INTERVIEW ASSESSMENT REPORT', 40, 65);
 
@@ -141,7 +141,7 @@ export async function generatePDFReportBuffer(
   }
 
   // Professional footer page 1
-  doc.fillColor(textMuted).font('Helvetica').fontSize(8).text('Rooman AI Interview Platform  |  support@rooman.ai', 40, 800, { align: 'center' });
+  doc.fillColor(textMuted).font('Helvetica').fontSize(8).text('Spandan AI Interview Platform  |  support@spandan.ai', 40, 800, { align: 'center' });
 
   // --- PAGE 2: DETAILED ANALYSIS & FEEDBACK ---
   doc.addPage();
@@ -191,7 +191,7 @@ export async function generatePDFReportBuffer(
   doc.font('Helvetica').text(matchAnalysis, 40, sY + 15, { width: 515 });
 
   // Professional footer page 2
-  doc.fillColor(textMuted).font('Helvetica').fontSize(8).text('Rooman AI Interview Platform  |  support@rooman.ai  |  Page 2', 40, 800, { align: 'center' });
+  doc.fillColor(textMuted).font('Helvetica').fontSize(8).text('Spandan AI Interview Platform  |  support@spandan.ai  |  Page 2', 40, 800, { align: 'center' });
 
   // --- PAGE 3: ACTIONABLE GROWTH ROADMAP ---
   doc.addPage();
@@ -222,7 +222,7 @@ export async function generatePDFReportBuffer(
   }
 
   // Professional footer page 3
-  doc.fillColor(textMuted).font('Helvetica').fontSize(8).text('Rooman AI Interview Platform  |  support@rooman.ai  |  Page 3', 40, 800, { align: 'center' });
+  doc.fillColor(textMuted).font('Helvetica').fontSize(8).text('Spandan AI Interview Platform  |  support@spandan.ai  |  Page 3', 40, 800, { align: 'center' });
 
   // End document
   doc.end();
@@ -273,7 +273,7 @@ export async function generateCertificateBuffer(
   doc.fillColor(darkNavy)
      .font('Helvetica-Bold')
      .fontSize(16)
-     .text('ROOMAN AI INTERVIEW ACADEMY', 40, 70, { align: 'center' });
+     .text('SPANDAN AI INTERVIEW ACADEMY', 40, 70, { align: 'center' });
 
   // Seal or Star visual
   doc.lineWidth(1).strokeColor(gold);
@@ -332,7 +332,7 @@ export async function generateCertificateBuffer(
      .text('AUTHORIZED SIGNATURE', 100, 506, { width: 180, align: 'center' })
      .font('Helvetica-Bold')
      .fillColor(darkNavy)
-     .text('ROOMAN AI INTERVIEWER', 100, 485, { width: 180, align: 'center' });
+     .text('SPANDAN AI INTERVIEWER', 100, 485, { width: 180, align: 'center' });
 
   // Completion Date
   const dateStr = new Date(interview.created_at?.toDate ? interview.created_at.toDate() : interview.created_at || Date.now()).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
