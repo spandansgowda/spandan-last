@@ -2,7 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import pdf from 'pdf-parse';
 import mammoth from 'mammoth';
-import db from './db';
+import db from './db.js';
 import { collection, addDoc, getDocs, getDoc, doc, updateDoc, query, where, orderBy, deleteDoc, serverTimestamp } from 'firebase/firestore';
 import { 
   generateQuestions, 
@@ -17,8 +17,8 @@ import {
   optimizeResume,
   generateCoverLetter,
   compareJd
-} from './gemini';
-import { sendWelcomeEmail, sendInterviewReportEmail, sendWeeklyProgressEmail } from './emailService';
+} from './gemini.js';
+import { sendWelcomeEmail, sendInterviewReportEmail, sendWeeklyProgressEmail } from './emailService.js';
 
 
 const router = express.Router();

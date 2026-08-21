@@ -1,4 +1,4 @@
-import { EXTRACT_RESUME_PROMPT } from './extract_resume';
+import { EXTRACT_RESUME_PROMPT } from './extract_resume.js';
 import Groq from 'groq-sdk';
 import {
   QUESTION_GENERATION_PROMPT,
@@ -12,7 +12,7 @@ import {
   OPTIMIZE_RESUME_PROMPT,
   GENERATE_COVER_LETTER_PROMPT,
   COMPARE_JD_PROMPT,
-} from './prompts';
+} from './prompts.js';
 
 let groq: Groq | null = null;
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';

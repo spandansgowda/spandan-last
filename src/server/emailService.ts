@@ -1,9 +1,9 @@
-import db from './db';
+import db from './db.js';
 import { collection, getDocs, getDoc, doc, updateDoc, query, where, orderBy, addDoc, serverTimestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { storage } from '../lib/firebase';
-import { generateAndUploadRadarChart, generateAndUploadBarChart, generateAndUploadTrendChart } from './chartGenerator';
-import { generatePDFReportBuffer, generateCertificateBuffer } from './pdfGenerator';
+import { storage } from '../lib/firebase.js';
+import { generateAndUploadRadarChart, generateAndUploadBarChart, generateAndUploadTrendChart } from './chartGenerator.js';
+import { generatePDFReportBuffer, generateCertificateBuffer } from './pdfGenerator.js';
 
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';

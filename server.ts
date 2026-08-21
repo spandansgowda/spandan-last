@@ -2,7 +2,7 @@ import express from "express";
 import path from "path";
 import dotenv from "dotenv";
 dotenv.config();
-import apiRoutes from "./src/server/routes";
+import apiRoutes from "./src/server/routes.js";
 
 async function startServer() {
   const app = express();

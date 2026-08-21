@@ -1,5 +1,5 @@
 import { getFirestore } from 'firebase/firestore';
-import { app } from '../lib/firebase';
+import { app } from '../lib/firebase.js';
 
 const db = getFirestore(app);
 
